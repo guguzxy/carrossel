@@ -1,0 +1,93 @@
+/* Adiciona um espaçamento no topo do body para o conteúdo não começar atrás da navbar fixa */
+body {
+  padding-top: 56px;
+  background: #f0f2f5; /* Cor de fundo da página para contraste */
+}
+
+/* Estilo inicial da navbar: transparente */
+.navbar.navbar-transparente {
+  background-color: rgb(240, 254, 255);
+  transition: background-color 0.4s ease-out;
+}
+
+/* Estilo da navbar após rolar a página: escura e com sombra */
+.navbar.navbar-scrolled {
+  background-color: #212529 !important; /* Cor equivalente a bg-dark do Bootstrap */
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Altera a cor do texto da navbar para ser visível no início */
+.navbar-transparente .navbar-brand,
+.navbar-transparente .nav-link {
+  color: #212529 !important; /* Cor escura para contraste com fundo claro */
+}
+
+/* Altera a cor do texto da navbar para ser visível após rolar */
+.navbar-scrolled .navbar-brand,
+.navbar-scrolled .nav-link {
+  color: #f8f9fa !important; /* Cor clara (light) para contraste com fundo escuro */
+}
+
+.navbar-scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28248, 249, 250, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Simplesmente para criar espaço para rolar a página neste exemplo */
+.conteudo-exemplo {
+  height: 2000px;
+  padding: 40px;
+}
+
+.pais {
+  height: 45px;
+}
+
+.carousel-caption {
+  /* --- RESET E POSICIONAMENTO --- */
+  bottom: auto;
+  right: auto;
+  left: auto;
+  top: 50%;
+  left: 8%;
+  width: 40%; 
+  
+  /* --- ESTILOS --- */
+  text-align: left;
+  padding: 20px 30px;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  
+  /* --- TRANSIÇÃO (ESTADO INICIAL) --- */
+  opacity: 0;
+  transform: translateY(calc(-50% + 20px)); /* Combina centralização com deslocamento */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Regra adicional para o estado ATIVO */
+.carousel-item.active .carousel-caption {
+  opacity: 1;
+  transform: translateY(-50%); /* Posição final */
+}
+
+h5, .carousel-caption {
+  font-size: 40px;
+}
+
+p, .carousel-caption {
+  font-size: 16px;
+  transition: 0.5s;
+  text-align: justify;
+}
+
+.botao {
+  margin-left: 235px;
+  border: none;
+  height: 35px;
+  width: 120px;
+  font-family: sans-serif;
+  border-radius: 1px;
+}
+
+.botao :hover {
+  cursor: pointer;
+}
+
